@@ -24,6 +24,13 @@
   font-family: 'IBM Plex Mono', monospace;
 }
 
+/* ✅ NEW: react-icons sizing */
+.contact-icon {
+  font-size: 30px;          /* width/height ki jagah font-size */
+  flex-shrink: 0;           /* icon squish na ho */
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
 .contact-link:hover {
   background: rgba(0, 255, 136, 0.1);
   border-color: var(--electric);
@@ -31,14 +38,25 @@
   box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
 }
 
-.contact-icon {
-  width: 30px;
-  height: 30px;
+/* ✅ Optional: hover pe icon pop */
+.contact-link:hover .contact-icon {
+  transform: scale(1.08);
+  color: var(--electric);
+}
+
+/* ✅ Optional: text wrap avoid */
+.contact-link span {
+  white-space: nowrap;
 }
 
 @media (max-width: 768px) {
   .contact-links {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* ✅ Optional: mobile me full width */
+  .contact-link {
+    justify-content: center;
   }
 }

@@ -26,13 +26,16 @@
   font-size: 1.5rem;
   font-weight: 900;
   color: var(--electric);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: "IBM Plex Mono", monospace;
+  text-decoration: none;
 }
 
 .nav-links {
   display: flex;
   gap: 2rem;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .nav-links a {
@@ -48,7 +51,7 @@
 }
 
 .nav-links a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -5px;
   left: 0;
@@ -62,13 +65,102 @@
   width: 100%;
 }
 
+/* ✅ Hamburger button */
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  background: rgba(0, 255, 136, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-btn span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--light);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ✅ Mobile menu + overlay */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.98);
+  border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+  transform: translateY(-10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.mobile-menu.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-links.mobile {
+  flex-direction: column;
+  gap: 0;
+  padding: 12px 16px 16px;
+}
+
+.nav-links.mobile li a {
+  display: block;
+  padding: 14px 10px;
+  border: 1px solid rgba(0, 255, 136, 0.12);
+  background: rgba(0, 255, 136, 0.04);
+  border-radius: 12px;
+}
+
+.nav-links.mobile li + li {
+  margin-top: 10px;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ✅ Responsive */
 @media (max-width: 768px) {
-  .nav-links {
-    gap: 1rem;
-    font-size: 0.9rem;
-  }
-  
   .navbar-container {
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.2rem;
+  }
+
+  .nav-links.desktop {
+    display: none;
+  }
+
+  .menu-btn {
+    display: flex;
   }
 }
