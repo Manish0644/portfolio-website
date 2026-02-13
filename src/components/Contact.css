@@ -1,0 +1,44 @@
+.contact {
+  background: linear-gradient(135deg, var(--darker), var(--gray));
+  text-align: center;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: rgba(0, 255, 136, 0.05);
+  border: 2px solid rgba(0, 255, 136, 0.2);
+  text-decoration: none;
+  color: var(--light);
+  transition: all 0.3s;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.contact-link:hover {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: var(--electric);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+}
+
+.contact-icon {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 768px) {
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
